@@ -38,10 +38,10 @@ public class MainWindow : Window, IDisposable
 
     public override void Draw()
     {
-
         ImGui.Spacing();
 
-        using (var child = ImRaii.Child("SomeChildWithAScrollbar", Vector2.Zero, true))
+        var statusBarHeight = (ImGui.GetFrameHeightWithSpacing() * 2) + ImGui.GetStyle().ItemSpacing.Y;
+        using (var child = ImRaii.Child("SomeChildWithAScrollbar", new Vector2(0, ImGui.GetContentRegionAvail().Y - statusBarHeight), true))
         {
             if (child.Success)
             {
@@ -50,5 +50,10 @@ public class MainWindow : Window, IDisposable
                 }
             }
         }
+
+        ImGui.Separator();
+        var pos = Camera.GetPosition();
+        ImGui.Text($"x: {pos.X:F2}  y: {pos.Y:F2}  z: {pos.Z:F2}  h: {Camera.GetHorizontalAngle():F2}  v: {Camera.GetVerticalAngle():F2}");
+        ImGui.Text($"zoom: {Camera.GetZoom():F2}  fov: {Camera.GetFoV():F2}  tilt: {Camera.GetTilt():F2}");
     }
 }
