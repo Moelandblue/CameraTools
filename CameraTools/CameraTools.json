@@ -1,0 +1,11 @@
+{
+  "Author": "Moelandblue",
+  "Name": "CameraTools",
+  "Punchline": "Camera tools",
+  "Description": "/cameratools",
+  "ApplicableVersion": "any",
+  "Tags": [
+    "camera",
+    "tools"
+  ]
+}
