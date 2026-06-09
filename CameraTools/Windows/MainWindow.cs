@@ -45,7 +45,9 @@ public class MainWindow : Window, IDisposable
         {
             if (child.Success)
             {
-
+                if (ImGui.CollapsingHeader("Camera Settings"))
+                {
+                }
             }
         }
     }
